@@ -1,4 +1,4 @@
-const CACHE_NAME = 'baracabin-v3';
+const CACHE_NAME = 'baracabin-v4';
 const ASSETS = [
   './', './index.html', './styles.css?v=3', './script.js?v=3', './manifest.json',
   './assets/logo-baracabin.jpg', './assets/icon-192.png', './assets/icon-512.png',

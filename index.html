@@ -199,35 +199,95 @@
 
     <section class="reservation-section section" id="reservation">
       <div class="reservation-copy reveal">
-        <div class="section-kicker light">Reservasi</div>
-        <h2>Meja Anda kami siapkan<br>sebelum Anda datang.</h2>
-        <p>Isi detail singkat berikut. Setelah dikirim, Anda akan diarahkan ke WhatsApp untuk konfirmasi jadwal, jumlah tamu, menu, dan kebutuhan khusus. Website ini juga sudah dibuat responsif sehingga nyaman dibuka di Android maupun iPhone melalui browser.</p>
+        <div class="section-kicker light">Online booking</div>
+        <h2>Pilih hari, sesi,<br>dan waktu kedatangan.</h2>
+        <p></p>
+        <div class="service-hours">
+          <div><strong>Lunch</strong><span>11.00–15.00</span></div>
+          <div><strong>Dinner</strong><span>16.00–21.00</span></div>
+        </div>
         <div class="contact-details">
-          <p><small>Lokasi</small>Jl. Cigadog No. 512, Cisero, Kec. Sukaraja, Kab. Sukabumi</p>
+          <p><small>Lokasi</small>RumahKita2 Farm Cisero, Jl. Cigadog No. 512, Cisero, Kec. Sukaraja, Kab. Sukabumi</p>
           <p><small>WhatsApp</small>0813 9937 532</p>
           <p><small>Instagram</small>@baracabin</p>
         </div>
       </div>
 
-      <form class="reservation-form reveal" id="reservation-form">
-        <label>Nama lengkap<input type="text" id="name" placeholder="Nama Anda" required></label>
-        <div class="form-row">
-          <label>Tanggal kunjungan<input type="date" id="date" required></label>
-          <label>Jumlah tamu<input type="number" id="guests" min="2" max="30" value="2" required></label>
+      <form class="reservation-form booking-card reveal" id="reservation-form">
+        <div class="booking-progress" aria-label="Tahapan reservasi">
+          <span class="active">1. Jadwal</span><span>2. Tamu</span><span>3. Konfirmasi</span>
         </div>
-        <label>Jenis kunjungan
-          <select id="occasion">
-            <option>Makan bersama keluarga</option>
-            <option>Private gathering</option>
-            <option>Ulang tahun</option>
-            <option>Acara kantor</option>
-            <option>Menginap / camping</option>
-            <option>Lainnya</option>
-          </select>
-        </label>
-        <label>Catatan<textarea id="notes" rows="4" placeholder="Waktu kedatangan, kebutuhan menu, alergi, atau permintaan khusus"></textarea></label>
-        <button type="submit" class="button button-light">Lanjutkan via WhatsApp</button>
-        <p class="form-note">Reservasi belum dianggap final sebelum mendapat konfirmasi dari tim Baracabin.</p>
+
+        <div class="booking-section">
+          <h3>Pilih tanggal kunjungan</h3>
+          <label class="booking-label">Hari dan tanggal
+            <input type="date" id="date" required>
+          </label>
+          <p class="availability-note" id="date-label">Pilih tanggal untuk melihat jadwal.</p>
+        </div>
+
+        <div class="booking-section">
+          <h3>Pilih sesi makan</h3>
+          <div class="session-options" role="radiogroup" aria-label="Sesi makan">
+            <label class="session-card selected">
+              <input type="radio" name="session" value="Lunch" checked>
+              <span class="session-icon">☀</span>
+              <span><strong>Lunch</strong><small>11.00–15.00</small></span>
+            </label>
+            <label class="session-card">
+              <input type="radio" name="session" value="Dinner">
+              <span class="session-icon">☾</span>
+              <span><strong>Dinner</strong><small>16.00–21.00</small></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="booking-section">
+          <h3>Pilih jam kedatangan</h3>
+          <div class="time-slots" id="time-slots" role="radiogroup" aria-label="Jam kedatangan"></div>
+          <p class="slot-hint">Waktu kedatangan tersedia setiap 30 menit.</p>
+        </div>
+
+        <div class="booking-section guest-section">
+          <div>
+            <h3>Jumlah tamu</h3>
+            <p>Maksimal 32 orang dalam satu reservasi.</p>
+          </div>
+          <div class="guest-stepper">
+            <button type="button" id="guest-minus" aria-label="Kurangi jumlah tamu">−</button>
+            <input type="number" id="guests" min="1" max="32" value="2" required aria-label="Jumlah tamu">
+            <button type="button" id="guest-plus" aria-label="Tambah jumlah tamu">+</button>
+          </div>
+        </div>
+
+        <div class="booking-section guest-details">
+          <h3>Data pemesan</h3>
+          <label>Nama lengkap<input type="text" id="name" placeholder="Nama Anda" required></label>
+          <label>Jenis kunjungan
+            <select id="occasion">
+              <option>Makan bersama keluarga</option>
+              <option>Private gathering</option>
+              <option>Ulang tahun</option>
+              <option>Acara kantor</option>
+              <option>Menginap / camping</option>
+              <option>Lainnya</option>
+            </select>
+          </label>
+          <label>Catatan<textarea id="notes" rows="3" placeholder="Alergi, kebutuhan menu, kursi anak, atau permintaan khusus"></textarea></label>
+        </div>
+
+        <aside class="booking-summary" aria-live="polite">
+          <h3>Ringkasan reservasi</h3>
+          <dl>
+            <div><dt>Tanggal</dt><dd id="summary-date">Belum dipilih</dd></div>
+            <div><dt>Sesi</dt><dd id="summary-session">Lunch</dd></div>
+            <div><dt>Jam</dt><dd id="summary-time">11.00</dd></div>
+            <div><dt>Tamu</dt><dd id="summary-guests">2 orang</dd></div>
+          </dl>
+        </aside>
+
+        <button type="submit" class="button button-light booking-submit">Ajukan Reservasi via WhatsApp</button>
+        <p class="form-note">Permintaan reservasi akan dikirim ke WhatsApp Baracabin. Jadwal dinyatakan tersedia setelah dikonfirmasi oleh tim kami.</p>
       </form>
     </section>
   </main>
@@ -243,6 +303,6 @@
   <a class="floating-wa" href="https://wa.me/628139937532?text=Halo%20Baracabin%2C%20saya%20ingin%20bertanya%20tentang%20reservasi." target="_blank" rel="noopener" aria-label="Hubungi Baracabin melalui WhatsApp">WA</a>
   <a class="mobile-reserve" href="#reservation">Reservasi Sekarang</a>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
