@@ -219,12 +219,12 @@ function updateStayRules() {
   const type = stayType.value;
   campingPackageWrap?.classList.toggle('show', type === 'Camping Ground');
   stayRule?.classList.remove('warn');
-  if (type === 'Cabin 1') {
+  if (type === 'Main Cabin') {
     stayGuests.min = '10';
     stayGuests.removeAttribute('max');
     if (Number(stayGuests.value) < 10) stayGuests.value = 10;
     if (stayRule) stayRule.textContent = 'Cabin 1 membutuhkan minimum 10 tamu.';
-  } else if (type === 'Cabin 2') {
+  } else if (type === 'Tower Cabin') {
     stayGuests.min = '1';
     stayGuests.max = '2';
     if (Number(stayGuests.value) > 2 || Number(stayGuests.value) < 1) stayGuests.value = 2;
@@ -233,7 +233,7 @@ function updateStayRules() {
     stayGuests.min = '1';
     stayGuests.removeAttribute('max');
     if (Number(stayGuests.value) < 1) stayGuests.value = 1;
-    if (stayRule) stayRule.textContent = 'Camping Ground menggunakan 5 kamar mandi/toilet outdoor dan tidak mengakses kamar mandi area dalam.';
+    if (stayRule) stayRule.textContent = 'Camping Ground menggunakan kamar mandi tersendiri';
   }
   return true;
 }
@@ -241,9 +241,9 @@ function updateStayRules() {
 stayType?.addEventListener('change', updateStayRules);
 stayGuests?.addEventListener('input', () => {
   const n = Number(stayGuests.value || 0);
-  if (stayType.value === 'Cabin 1' && n < 10) {
+  if (stayType.value === 'Main Cabin' && n < 10) {
     stayRule.textContent = 'Minimum Cabin 1 adalah 10 tamu.'; stayRule.classList.add('warn');
-  } else if (stayType.value === 'Cabin 2' && n > 2) {
+  } else if (stayType.value === 'Tower Cabin' && n > 2) {
     stayRule.textContent = 'Maksimum Cabin 2 adalah 2 tamu.'; stayRule.classList.add('warn');
   } else updateStayRules();
 });
@@ -269,13 +269,12 @@ document.getElementById('stay-form')?.addEventListener('submit', event => {
   event.preventDefault();
   const type = stayType.value;
   const guests = Number(stayGuests.value || 0);
-  if (type === 'Cabin 1' && guests < 10) { stayRule.textContent='Minimum Cabin 1 adalah 10 tamu.'; stayRule.classList.add('warn'); return; }
-  if (type === 'Cabin 2' && guests > 2) { stayRule.textContent='Maksimum Cabin 2 adalah 2 tamu.'; stayRule.classList.add('warn'); return; }
+  if (type === 'Main Cabin' && guests < 10) { stayRule.textContent='Minimum Cabin 1 adalah 10 tamu.'; stayRule.classList.add('warn'); return; }
+  if (type === 'Tower Cabin' && guests > 2) { stayRule.textContent='Maksimum Cabin 2 adalah 2 tamu.'; stayRule.classList.add('warn'); return; }
   if (!stayCheckin.value || !stayCheckout.value || stayCheckout.value <= stayCheckin.value) { stayRule.textContent='Tanggal check-out harus setelah tanggal check-in.'; stayRule.classList.add('warn'); return; }
   const fmt = value => new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(value+'T00:00:00'));
   const name = document.getElementById('stay-name').value.trim();
   const notes = document.getElementById('stay-notes').value.trim() || '-';
-  const pkg = type === 'Camping Ground' ? document.getElementById('camping-package').value : 'Rp150.000/malam, breakfast, akses kamar mandi area dalam';
   const message = `Halo Baracabin, saya ingin mengajukan booking penginapan.
 
 Nama: ${name}
@@ -283,7 +282,6 @@ Tipe: ${type}
 Check-in: ${fmt(stayCheckin.value)}
 Check-out: ${fmt(stayCheckout.value)}
 Jumlah tamu: ${guests} orang
-Paket/tarif: ${pkg}
 Catatan: ${notes}
 
 Mohon informasi ketersediaan dan konfirmasi booking. Terima kasih.`;
