@@ -223,12 +223,12 @@ function updateStayRules() {
     stayGuests.min = '10';
     stayGuests.removeAttribute('max');
     if (Number(stayGuests.value) < 10) stayGuests.value = 10;
-    if (stayRule) stayRule.textContent = 'Cabin 1 membutuhkan minimum 10 tamu.';
+    if (stayRule) stayRule.textContent = 'Main Cabin disediakan untuk minimum 10 tamu.';
   } else if (type === 'Tower Cabin') {
     stayGuests.min = '1';
     stayGuests.max = '2';
     if (Number(stayGuests.value) > 2 || Number(stayGuests.value) < 1) stayGuests.value = 2;
-    if (stayRule) stayRule.textContent = 'Cabin 2 dapat ditempati maksimal 2 tamu.';
+    if (stayRule) stayRule.textContent = 'Tower Cabin dapat ditempati maksimal 2 tamu.';
   } else {
     stayGuests.min = '1';
     stayGuests.removeAttribute('max');
