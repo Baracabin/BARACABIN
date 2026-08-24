@@ -581,3 +581,146 @@ footer {
   .guest-section { align-items:flex-start; }
   .reservation-form.booking-card { padding:24px 18px; }
 }
+
+
+/* Availability status */
+.availability-board { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+.availability-card { border:1px solid #d7d1c5; border-radius:16px; padding:14px; background:#fff; transition:.2s; }
+.availability-card > div { display:grid; grid-template-columns:auto 1fr; column-gap:8px; align-items:center; }
+.availability-card strong { font-size:.9rem; }
+.availability-card small { grid-column:2; color:#77736b; font-size:.72rem; }
+.availability-card p { margin:12px 0 0; display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+.availability-card b { font-size:1.18rem; color:var(--olive); }
+.availability-card p span { font-size:.72rem; font-weight:800; color:#5d7850; }
+.availability-dot { width:9px; height:9px; border-radius:50%; background:#86a56d; box-shadow:0 0 0 4px rgba(134,165,109,.15); }
+.availability-card.low { border-color:#d49a47; background:#fffaf1; }
+.availability-card.low .availability-dot { background:#d49a47; box-shadow:0 0 0 4px rgba(212,154,71,.15); }
+.availability-card.low p span { color:#a66b17; }
+.availability-card.full { border-color:#c76756; background:#fff6f4; opacity:.82; }
+.availability-card.full .availability-dot { background:#c76756; box-shadow:0 0 0 4px rgba(199,103,86,.15); }
+.availability-card.full b,.availability-card.full p span { color:#a33f31; }
+.availability-card.pending { opacity:.72; }
+.availability-help { margin:10px 0 0; font-size:.74rem; color:#77736b; }
+.session-card.unavailable { opacity:.5; cursor:not-allowed; background:#f0ede8; }
+.session-card.unavailable::after { content:'Penuh'; margin-left:auto; font-size:.68rem; font-weight:800; color:#a33f31; text-transform:uppercase; }
+.time-slot.unavailable span { opacity:.45; cursor:not-allowed; background:#eeeae4; text-decoration:line-through; }
+.booking-warning { margin:10px 0 0; padding:10px 12px; border-radius:12px; background:#fff4e7; color:#874d11; font-size:.78rem; display:none; }
+.booking-warning.show { display:block; }
+@media (max-width:600px) { .availability-board { grid-template-columns:1fr; } }
+
+/* Stay / accommodation experience */
+.stay-section { background:#f4efe5; }
+.stay-head { margin-bottom:34px; }
+.stay-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; align-items:stretch; }
+.stay-card { background:#fff; border-radius:26px; overflow:hidden; box-shadow:0 18px 42px rgba(39,34,22,.10); border:1px solid rgba(45,42,34,.08); display:flex; flex-direction:column; min-width:0; }
+.stay-card-media { position:relative; aspect-ratio:4/3; overflow:hidden; background:#ddd; }
+.stay-card-media img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+.stay-card:hover .stay-card-media img { transform:scale(1.025); }
+.stay-tag { position:absolute; left:16px; bottom:16px; padding:8px 12px; border-radius:999px; background:rgba(27,34,19,.86); color:#fff; font-size:.7rem; font-weight:800; letter-spacing:.04em; backdrop-filter:blur(6px); }
+.stay-card-body { padding:22px; display:flex; flex-direction:column; flex:1; }
+.stay-title-row { display:flex; justify-content:space-between; gap:14px; align-items:flex-start; }
+.stay-title-row h3 { font-size:2.15rem; }
+.stay-title-row > strong { color:var(--rust); white-space:nowrap; font-size:1.02rem; text-align:right; }
+.stay-title-row small { display:block; font-size:.62rem; font-weight:600; color:#77736b; margin-top:2px; }
+.stay-card-body > p { color:#5f5c53; font-size:.9rem; margin:14px 0; }
+.stay-facts { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:16px; }
+.stay-facts span { background:#f1ece3; padding:7px 9px; border-radius:999px; font-size:.68rem; font-weight:700; color:#4f4b43; }
+.stay-mini-gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:auto; margin-bottom:16px; }
+.stay-mini-gallery img { aspect-ratio:1/1; height:auto; object-fit:cover; border-radius:12px; }
+.stay-select { width:100%; border:0; }
+.camping-rates { display:grid; gap:8px; margin:14px 0 6px; }
+.camping-rates div { padding:10px 12px; background:#f7f2e9; border-radius:12px; }
+.camping-rates b,.camping-rates span { display:block; font-size:.76rem; }
+.camping-rates span { color:#6e6a61; margin-top:2px; }
+.camping-note { background:#fff7ec; border-left:3px solid var(--rust); padding:10px 12px; border-radius:0 10px 10px 0; }
+.stay-facilities { margin-top:70px; background:#253218; color:#fff; border-radius:30px; padding:clamp(28px,5vw,54px); }
+.stay-facilities .section-kicker { color:#e9bf97; margin-bottom:10px; }
+.stay-facilities > h3 { font-size:clamp(2rem,4vw,3.8rem); margin-bottom:28px; }
+.stay-facility-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.stay-facility-grid div { min-height:100px; border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.05); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:9px; }
+.stay-facility-grid span { font-size:1.4rem; }
+.stay-facility-grid strong { font-size:.82rem; line-height:1.35; }
+.facility-photo-strip { display:grid; grid-template-columns:1fr 1fr 1.25fr; gap:12px; margin-top:20px; }
+.facility-photo-strip img { height:220px; object-fit:cover; border-radius:16px; }
+.stay-booking { margin-top:36px; display:grid; grid-template-columns:.8fr 1.2fr; border-radius:30px; overflow:hidden; background:linear-gradient(135deg,#31411a,#1f2d12); color:#fff; }
+.stay-booking-copy { padding:clamp(28px,5vw,54px); display:flex; flex-direction:column; justify-content:center; }
+.stay-booking-copy h3 { font-size:clamp(2.25rem,4vw,4.5rem); margin-bottom:16px; }
+.stay-booking-copy p { color:rgba(255,255,255,.72); }
+.stay-form { background:#fffdf8; color:var(--ink); padding:clamp(26px,4vw,48px); }
+.stay-form label { display:block; font-size:.77rem; font-weight:800; margin-bottom:16px; }
+.stay-form input,.stay-form select,.stay-form textarea { width:100%; margin-top:7px; border:1px solid #d7d1c5; border-radius:12px; background:#fff; padding:12px 13px; outline:none; }
+.stay-form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.camping-package-wrap { display:none!important; }
+.camping-package-wrap.show { display:block!important; }
+.stay-rule { margin:2px 0 14px; padding:10px 12px; border-radius:12px; background:#f2ede4; color:#6b675f; font-size:.77rem; }
+.stay-rule.warn { background:#fff0e2; color:#884b12; }
+
+.mobile-actions { display:none; }
+
+@media (max-width:1080px){
+  .stay-grid { grid-template-columns:1fr 1fr; }
+  .stay-card:last-child { grid-column:1/-1; }
+  .stay-facility-grid { grid-template-columns:repeat(3,1fr); }
+}
+@media (max-width:900px){
+  .stay-grid,.stay-booking { grid-template-columns:1fr; }
+  .stay-card:last-child { grid-column:auto; }
+  .stay-facility-grid { grid-template-columns:repeat(2,1fr); }
+  .facility-photo-strip { grid-template-columns:1fr 1fr; }
+  .facility-photo-strip img:last-child { grid-column:1/-1; }
+}
+@media (max-width:600px){
+  .stay-section { padding-bottom:92px; }
+  .stay-grid { gap:18px; }
+  .stay-card { border-radius:22px; }
+  .stay-card-body { padding:18px; }
+  .stay-title-row { align-items:flex-start; }
+  .stay-title-row h3 { font-size:2rem; }
+  .stay-facility-grid { grid-template-columns:1fr 1fr; gap:9px; }
+  .stay-facility-grid div { min-height:88px; padding:13px; }
+  .facility-photo-strip { grid-template-columns:1fr; }
+  .facility-photo-strip img,.facility-photo-strip img:last-child { grid-column:auto; height:200px; }
+  .stay-form-row { grid-template-columns:1fr; gap:0; }
+  .mobile-reserve { display:none!important; }
+  .mobile-actions { position:fixed; display:grid; grid-template-columns:1fr 1fr; left:14px; right:14px; bottom:14px; z-index:80; background:#1c2713; border-radius:999px; padding:4px; box-shadow:0 12px 30px rgba(0,0,0,.28); }
+  .mobile-actions a { text-align:center; color:#fff; padding:11px 9px; border-radius:999px; font-size:.8rem; font-weight:800; }
+  .mobile-actions a:first-child { background:var(--rust); }
+  .floating-wa { bottom:74px; }
+}
+
+
+/* Clear separation between restaurant and stay */
+.service-switch { background:#fffdf8; }
+.service-switch-head { margin-bottom:28px; }
+.service-switch-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+.service-card { display:block; border-radius:26px; padding:34px; box-shadow:0 18px 38px rgba(39,34,22,.08); border:1px solid rgba(39,34,22,.08); min-height:260px; }
+.service-card h3 { font-size:3rem; margin:12px 0 10px; }
+.service-card p { color:#5d5a52; max-width:460px; }
+.service-card strong { display:inline-block; margin-top:16px; font-size:.92rem; color:var(--rust); }
+.service-label { display:inline-flex; padding:8px 12px; border-radius:999px; font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.14em; }
+.service-card-dining { background:linear-gradient(180deg,#f6f1e8,#fff); }
+.service-card-dining .service-label { background:#efe4d5; color:var(--rust); }
+.service-card-stay { background:linear-gradient(180deg,#edf1e8,#fff); }
+.service-card-stay .service-label { background:#dfe9d5; color:var(--olive); }
+.section-divider { padding-top:28px; padding-bottom:38px; background:var(--paper); }
+.stay-divider { background:#f7f3eb; }
+.group-intro { max-width:860px; margin:0 auto; text-align:center; }
+.group-intro h2 { font-size:clamp(2.6rem,4.5vw,5rem); margin-bottom:14px; }
+.group-intro p { margin:0 auto; max-width:720px; color:#5d5a52; }
+@media (max-width:900px){ .service-switch-grid { grid-template-columns:1fr; } }
+@media (max-width:600px){ .service-card { padding:24px; min-height:220px; border-radius:22px; } .service-card h3 { font-size:2.4rem; } .section-divider { padding-top:18px; padding-bottom:28px; } }
+
+
+/* Multi-page / subpage additions */
+.home-hero .hero-copy { max-width: 740px; }
+.page-hero { min-height: 78svh; }
+.page-hero .hero-content { padding-bottom: 70px; }
+.stay-hero .hero-media, .stay-hero-media { background-image: url('assets/camping-field.jpeg'); background-size: cover; background-position: center center; }
+.preview-split { background:#f4efe5; }
+.preview-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.preview-panel { background:#fff; border-radius:24px; overflow:hidden; box-shadow:0 16px 36px rgba(39,34,22,.08); }
+.preview-panel img { aspect-ratio: 16/10; object-fit:cover; }
+.preview-body { padding:24px; }
+.preview-body h3 { font-size:2.5rem; margin-bottom:10px; }
+.preview-body p { color:#5d5a52; margin:0 0 18px; }
+@media (max-width:900px){ .preview-grid { grid-template-columns:1fr; } .page-hero { min-height:auto; } }
